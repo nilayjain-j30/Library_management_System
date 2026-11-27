@@ -217,3 +217,17 @@ body {
     color: #b00020;
     margin-bottom: 15px;
 }
+.forgot-password {
+    text-align: right;
+    margin-top: 12px;
+}
+
+.forgot-password a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}

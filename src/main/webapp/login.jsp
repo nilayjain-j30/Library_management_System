@@ -46,6 +46,13 @@
             </div>
 
             <button type="submit">Login</button>
+            
+            <div class="forgot-password">
+            <a href="${pageContext.request.contextPath}/forgot-password">
+             Forgot Password?
+            </a>
+            </div>
+
         </form>
 
         <p>
@@ -53,6 +60,7 @@
             <a href="${pageContext.request.contextPath}/student/register">
                 Register here
             </a>
+            
         </p>
 
    <%-- <p>
