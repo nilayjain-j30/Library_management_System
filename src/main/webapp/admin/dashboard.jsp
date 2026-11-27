@@ -14,6 +14,24 @@
 </head>
 <body>
 
+<a href="${pageContext.request.contextPath}/admin/borrow-requests">
+    Manage Borrow Requests
+</a>
+
+            <a 
+               href="${pageContext.request.contextPath}/admin/add-book">
+                Add Book
+            </a>
+
+            <a 
+               href="${pageContext.request.contextPath}/admin/books">
+                View All Books
+            </a>
+            
+            <a href="${pageContext.request.contextPath}/admin/issued-books">
+                 View All Issued Books
+            </a>
+            
     <main class="books-container">
         <h1>Admin Dashboard</h1>
 
@@ -27,25 +45,8 @@
             <%= request.getSession(false).getAttribute("membershipNo") %>
         </p>
 
-        <div class="books-actions">
-            <a class="action-button"
-               href="${pageContext.request.contextPath}/admin/add-book">
-                Add Book
-            </a>
-
-            <a class="action-button"
-               href="${pageContext.request.contextPath}/admin/books">
-                View All Books
-            </a>
-            
-            <a href="${pageContext.request.contextPath}/admin/issued-books">
-                 View All Issued Books
-            </a>
-            
-        </div>
         
-        
-        
+           
 
         <form action="${pageContext.request.contextPath}/logout" method="post">
     <button type="submit">Logout</button>

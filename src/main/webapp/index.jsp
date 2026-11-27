@@ -21,13 +21,14 @@
         <a href="${pageContext.request.contextPath}/login.jsp">
             Login
         </a>
-
-        <br><br>
-
-        <a href="${pageContext.request.contextPath}/register.jsp">
-            Register
-        </a>
-
+        <p>
+            Student?
+        <br>    
+            <a href="${pageContext.request.contextPath}/student/register">
+                Register here
+            </a>
+            
+        </p>
     </div>
 
 </body>

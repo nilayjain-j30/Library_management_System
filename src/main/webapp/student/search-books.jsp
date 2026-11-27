@@ -1,5 +1,7 @@
+
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8" %>
+
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
@@ -91,6 +93,11 @@
             margin: 0;
         }
 
+        .action-form button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
         @media (max-width: 600px) {
             .search-form {
                 flex-direction: column;
@@ -111,10 +118,11 @@
     <h1>Search Library Books</h1>
 
     <p>
-        Welcome, <c:out value="${sessionScope.name}" />!
+        Welcome,
+        <c:out value="${sessionScope.name}" />!
     </p>
 
-    <!-- Search form -->
+    <!-- Search Form -->
     <form class="search-form"
           action="${pageContext.request.contextPath}/student/search-books"
           method="get">
@@ -127,25 +135,42 @@
         <button type="submit">Search</button>
     </form>
 
-    
-    <c:if test="${param.result == 'borrowed'}">
+
+    <!-- Request Status Messages -->
+
+    <c:if test="${param.request == 'success'}">
         <p class="success-message">
-            Book borrowed successfully! Your due date is 14 days after the issue date.
+            Book request submitted successfully.
+            Waiting for Admin approval.
         </p>
     </c:if>
 
-    <c:if test="${param.result == 'unavailable'}">
+    <c:if test="${param.request == 'duplicate'}">
         <p class="error-message">
-            This book is currently unavailable. Please try another book.
+            You already have a pending request for this book.
         </p>
     </c:if>
 
-    <c:if test="${param.result == 'invalid'}">
+    <c:if test="${param.request == 'unavailable'}">
+        <p class="error-message">
+            This book is currently unavailable.
+        </p>
+    </c:if>
+
+    <c:if test="${param.request == 'invalid'}">
         <p class="error-message">
             Invalid book request.
         </p>
     </c:if>
 
+    <c:if test="${param.request == 'error'}">
+        <p class="error-message">
+            Something went wrong while submitting your request.
+        </p>
+    </c:if>
+
+
+    <!-- Books Table -->
 
     <c:choose>
 
@@ -177,6 +202,7 @@
                         <c:forEach var="book" items="${books}">
 
                             <tr>
+
                                 <td>
                                     <c:out value="${book.id}" />
                                 </td>
@@ -201,8 +227,12 @@
                                     <c:out value="${book.availableQuantity}" />
                                 </td>
 
+                                <!-- Availability Status -->
+
                                 <td>
+
                                     <c:choose>
+
                                         <c:when test="${book.availableQuantity > 0}">
                                             <span class="available">
                                                 Available
@@ -214,15 +244,22 @@
                                                 Not Available
                                             </span>
                                         </c:otherwise>
+
                                     </c:choose>
+
                                 </td>
 
+
+                                <!-- Request Book Action -->
+
                                 <td>
+
                                     <c:choose>
 
                                         <c:when test="${book.availableQuantity > 0}">
+
                                             <form class="action-form"
-                                                  action="${pageContext.request.contextPath}/student/borrow-book"
+                                                  action="${pageContext.request.contextPath}/student/request-book"
                                                   method="post">
 
                                                 <input type="hidden"
@@ -230,18 +267,23 @@
                                                        value="${book.id}">
 
                                                 <button type="submit">
-                                                    Borrow Book
+                                                    Request Book
                                                 </button>
+
                                             </form>
+
                                         </c:when>
 
                                         <c:otherwise>
+
                                             <button type="button" disabled>
                                                 Unavailable
                                             </button>
+
                                         </c:otherwise>
 
                                     </c:choose>
+
                                 </td>
 
                             </tr>
@@ -258,7 +300,10 @@
 
     </c:choose>
 
+
     <br>
+
+    <!-- Back to Dashboard -->
 
     <a href="${pageContext.request.contextPath}/student/dashboard">
         <button type="button" class="back-button">

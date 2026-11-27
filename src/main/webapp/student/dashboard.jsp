@@ -20,13 +20,14 @@
     Search Books
 </a>
 
-<br><br>
-
 <a class="action-button"
    href="${pageContext.request.contextPath}/student/my-books">
     My Borrowed Books
 </a>
 
+<a href="${pageContext.request.contextPath}/student/my-book-requests">
+    My Book Requests
+</a>
 
     <main class="books-container">
         <h1>Student Dashboard</h1>
